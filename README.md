@@ -1,18 +1,12 @@
-<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/cards/streaks-dark.svg">
-  <img width="400" alt="Contribution streaks: current and longest streak, best day and best month" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/cards/streaks-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/skyline_dark.png">
+  <img width="100%" alt="ASCII skyline of the last year of contributions, one building per week" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/skyline_light.png">
 </picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/cards/weekly-dark.svg">
-  <img width="400" alt="Weekly rhythm: contributions per weekday over the last year" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/cards/weekly-light.svg">
-</picture>
-</p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/info_dark.svg">
-  <img alt="Salim Mohamed. Software Engineer at Intuit, Oregon State CS '26, building AI agents and self-hosted infra" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/info_light.svg">
+  <img alt="Software Engineer at Intuit, Oregon State CS '26, building AI agents and self-hosted infra" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/info_light.svg">
 </picture>
 </p>
 <p align="center">
