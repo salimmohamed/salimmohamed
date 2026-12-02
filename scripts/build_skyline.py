@@ -28,12 +28,7 @@ BANNER_PX = 830  # displayed width; PNG is drawn at about 2x for sharp screens
 COLS, ROWS = 210, 40  # character grid for the ridge
 RAMP = " .'`,:;-~=+*xo%#&@"  # sparse -> dense, symbols only so it never reads as words
 SEED = 7  # fixed so the texture and sprinkles land in the same places on every rebuild
-INFO = [
-    ("role", "Software Engineer @ Intuit"),
-    ("school", "Oregon State CS '26"),
-    ("building", "AI agents, self-hosted infra"),
-    ("stack", "TypeScript, Python, React, Next.js"),
-]
+TAGLINE = "swe @ intuit · building ai agents and self-hosted infra"
 THEMES = {
     # name: (glyph rgb, muted rgb, text color, muted color)
     "light": ((36, 41, 47), (110, 119, 129), "#1f2328", "#6e7781"),
@@ -114,7 +109,7 @@ def banner_png(grid, cols, total, first, last, glyph_rgb, muted_rgb):
         for x, (glyph, alpha) in enumerate(line):
             if glyph != " ":
                 draw.text((x * cw, y * ch), glyph, font=font, fill=glyph_rgb + (alpha,))
-    left, right = first.strftime("%b %Y"), last.strftime("%b %Y")
+    left, right = first.strftime("%b %Y").lower(), last.strftime("%b %Y").lower()
     middle = f"{total:,} contributions in the last year"
     caption = left + middle.center(cols - len(left) - len(right)) + right
     for x, glyph in enumerate(caption):  # one glyph per cell, so the caption can't run past the edge
@@ -137,21 +132,17 @@ def font_b64(path, text):
 
 
 def info_svg(text_c, muted_c):
-    regular = font_b64(MONO, "".join(k + v for k, v in INFO) + "─ ")
+    regular = font_b64(MONO, TAGLINE + "─")
     bold = font_b64(MONO_BOLD, "salim mohamed")
-    size, step, kw = 14, 24, 10
+    size, step = 14, 24
     top = size + 4
-    width = (kw + max(len(v) for _, v in INFO)) * size * 0.602 + 4
-    height = top + step * (len(INFO) + 1) + 8
+    width = len(TAGLINE) * size * 0.602 + 4
+    height = top + step * 2 + 8
     lines = [
         f'<text x="{width / 2:.0f}" y="{top}" text-anchor="middle" class="b" fill="{text_c}">salim mohamed</text>',
         f'<text x="{width / 2:.0f}" y="{top + step}" text-anchor="middle" fill="{muted_c}">{"─" * 13}</text>',
+        f'<text x="{width / 2:.0f}" y="{top + step * 2}" text-anchor="middle" fill="{text_c}">{escape(TAGLINE)}</text>',
     ]
-    for i, (key, value) in enumerate(INFO):
-        lines.append(
-            f'<text x="0" y="{top + step * (i + 2)}"><tspan fill="{muted_c}">{escape(key.ljust(kw))}</tspan>'
-            f'<tspan fill="{text_c}">{escape(value)}</tspan></text>'
-        )
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" viewBox="0 0 {width:.0f} {height}">',
         "<style>"
