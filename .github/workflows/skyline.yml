@@ -1,0 +1,48 @@
+name: Update skyline
+
+on:
+  schedule:
+    - cron: '23 9 * * *'   # daily, about 1am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  skyline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: |
+          pip install --quiet pillow fonttools brotli
+          [ -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf ] || sudo apt-get install -y -qq fonts-dejavu-core
+      - name: Fetch the last year of contributions
+        env:
+          GH_TOKEN: ${{ secrets.CARDS_TOKEN }}
+        run: |
+          gh api graphql -f query='{user(login:"salimmohamed"){contributionsCollection{contributionCalendar{
+            totalContributions weeks{contributionDays{date contributionCount}}}}}}' > "$RUNNER_TEMP/contributions.json"
+      - name: Build
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          python scripts/build_skyline.py "$RUNNER_TEMP/contributions.json" "$RUNNER_TEMP/out"
+      # The images live on their own branch, as one commit replaced on each change, so they don't add to main's history.
+      - name: Publish on the skyline branch
+        run: |
+          git fetch --quiet --depth 1 origin skyline:refs/remotes/origin/skyline 2>/dev/null || true # not there on the first run
+          git switch --quiet --orphan skyline
+          cp "$RUNNER_TEMP"/out/skyline_*.png .
+          git add -- skyline_*.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Update skyline'
+          if git rev-parse --quiet --verify origin/skyline >/dev/null && git diff --quiet origin/skyline HEAD; then
+            echo "No changes"
+            exit 0
+          fi
+          git push --force origin skyline
