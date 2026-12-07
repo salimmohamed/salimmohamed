@@ -1,7 +1,8 @@
 """Build the profile banner (an ASCII ridge of the last year's contributions)
 and the info block under it, in light and dark versions.
 
-Usage: python scripts/build_skyline.py <contributions.json> assets
+Usage: python scripts/build_skyline.py <contributions.json> <out dir>
+.github/workflows/skyline.yml runs this daily and publishes the skyline PNGs on the skyline branch.
 The JSON is the output of:
   gh api graphql -f query='{user(login:"salimmohamed"){contributionsCollection{contributionCalendar{
     totalContributions weeks{contributionDays{date contributionCount}}}}}}'

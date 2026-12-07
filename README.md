@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/skyline_dark.png?v=2">
-  <img width="100%" alt="ASCII skyline of the last year of contributions, one building per week" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/main/assets/skyline_light.png?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salimmohamed/salimmohamed/skyline/skyline_dark.png">
+  <img width="100%" alt="ASCII skyline of the last year of contributions, one building per week" src="https://raw.githubusercontent.com/salimmohamed/salimmohamed/skyline/skyline_light.png">
 </picture>
 
 <p align="center">
