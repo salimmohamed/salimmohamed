@@ -12,5 +12,5 @@
 <p align="center">
 <a href="https://linkedin.com/in/salimamohamed"><img width="16" height="16" alt="LinkedIn" src="assets/linkedin.svg" /></a>&nbsp;
 <a href="mailto:salimmohamed.swe@gmail.com"><img width="16" height="16" alt="Email" src="assets/mail.svg" /></a>&nbsp;
-<a href="https://salimmohamed.github.io"><img width="16" height="16" alt="Portfolio" src="assets/globe.svg" /></a>
+<a href="https://salimmohamed.dev"><img width="16" height="16" alt="Portfolio" src="assets/globe.svg" /></a>
 </p>
